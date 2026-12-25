@@ -1,899 +1,1345 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Генератор печатей v1.1.0</title>
-    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Noto+Sans+SC:400,700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Noto+Serif+SC:400,700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Noto+Sans:400,700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Noto+Serif:400,700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Генератор печатей инн/огрн v2.8 — SVG</title>
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Noto+Sans:400,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Noto+Serif:400,700&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
 
-        .container {
-            max-width: 1600px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
+    .container {
+        max-width: 1600px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
 
-        h1 {
-            text-align: center;
-            padding: 30px;
-            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
-            color: white;
-            font-size: 2.5em;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-        }
+    h1 {
+        text-align: center;
+        padding: 25px;
+        background: linear-gradient(135deg, #1a3a8f, #2a4d9c);
+        color: white;
+        font-size: 2.2em;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
 
-        .content {
-            display: flex;
-            flex-direction: row;
-        }
+    .content { display: flex; flex-direction: row; }
 
+    .controls {
+        flex: 1;
+        padding: 25px;
+        background: #f8f9fa;
+        border-right: 1px solid #e9ecef;
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+
+    .preview {
+        flex: 1;
+        padding: 40px;
+        text-align: center;
+        background: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .preview-tools {
+        width: 560px;
+        max-width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .preview-tools .btn-blue,
+    .preview-tools .btn-gray {
+        width: auto;
+        margin: 0;
+        padding: 9px 14px;
+        font-size: 13px;
+    }
+
+    .preview-tools select {
+        width: auto;
+        min-width: 130px;
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .input-group { margin-bottom: 16px; }
+
+    .section-title {
+        font-size: 16px;
+        font-weight: bold;
+        color: #495057;
+        margin: 22px 0 14px 0;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #1a3a8f;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: bold;
+        color: #495057;
+        font-size: 14px;
+    }
+
+    input[type="text"], select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 15px;
+        transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus, select:focus {
+        outline: none;
+        border-color: #1a3a8f;
+        box-shadow: 0 0 0 3px rgba(26,58,143,0.1);
+    }
+
+    input[type="color"] {
+        width: 60px;
+        height: 40px;
+        padding: 2px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        cursor: pointer;
+        background: white;
+    }
+
+    input[type="range"] {
+        width: calc(100% - 80px);
+        margin-right: 10px;
+        height: 8px;
+        background: #e9ecef;
+        border-radius: 4px;
+        outline: none;
+        -webkit-appearance: none;
+        appearance: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        background: #1a3a8f;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        background: #1a3a8f;
+        border-radius: 50%;
+        cursor: pointer;
+        border: none;
+    }
+
+    .value-badge {
+        display: inline-block;
+        min-width: 60px;
+        font-weight: bold;
+        color: #1a3a8f;
+        font-size: 14px;
+    }
+
+    .row-flex { display: flex; gap: 16px; align-items: flex-end; }
+    .row-flex > div { flex: 1; }
+    .row-flex > .grow2 { flex: 2; }
+
+    .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        background: #ffffff;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        cursor: pointer;
+        user-select: none;
+        font-weight: bold;
+        color: #495057;
+        font-size: 14px;
+        margin-bottom: 16px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        accent-color: #1a3a8f;
+    }
+
+    .btn-green {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        width: 100%;
+        margin-bottom: 10px;
+        margin-top: 10px;
+    }
+    .btn-green:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(40,167,69,0.3);
+    }
+
+    .btn-gray {
+        background: linear-gradient(135deg, #6c757d, #495057);
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    .btn-gray:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(108,117,125,0.3);
+    }
+
+    .btn-blue {
+        background: linear-gradient(135deg, #1a3a8f, #2a4d9c);
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    .btn-blue:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(26,58,143,0.3);
+    }
+
+    .stamp-container {
+        width: 560px;
+        max-width: 100%;
+        aspect-ratio: 1 / 1;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+    }
+
+    #stampPreview {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #ffffff;
+        background-image: none;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+    }
+
+    #stampPreview svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+
+    .info-panel {
+        background: #e8f0fe;
+        padding: 18px;
+        margin-bottom: 18px;
+        border-radius: 8px;
+        border-left: 4px solid #1a3a8f;
+    }
+
+    .info-panel h3 {
+        color: #1a3a8f;
+        margin-bottom: 8px;
+        font-size: 16px;
+    }
+
+    .info-panel p {
+        color: #0d2b6b;
+        line-height: 1.55;
+        font-size: 14px;
+    }
+
+    .hint {
+        font-size: 12px;
+        color: #6c757d;
+        margin-top: 4px;
+    }
+
+    @media (max-width: 900px) {
+        .container { margin: 10px; border-radius: 10px; }
+        .content { flex-direction: column; }
         .controls {
-            flex: 1;
-            padding: 30px;
-            background: #f8f9fa;
-            border-right: 1px solid #e9ecef;
-            max-height: 80vh;
-            overflow-y: auto;
+            border-right: none;
+            border-bottom: 1px solid #e9ecef;
+            max-height: none;
+            overflow-y: visible;
         }
-
-        .preview {
-            flex: 1;
-            padding: 40px;
-            text-align: center;
-            background: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .input-group {
-            margin-bottom: 20px;
-        }
-
-        .section-title {
-            font-size: 18px;
-            font-weight: bold;
-            color: #495057;
-            margin: 25px 0 15px 0;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #667eea;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            color: #495057;
-        }
-
-        input[type="text"] {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
-            font-size: 16px;
-            transition: border-color 0.3s ease;
-        }
-
-        select {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
-            font-size: 16px;
-            background: white;
-            transition: border-color 0.3s ease;
-            cursor: pointer;
-        }
-
-        select:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-
-        input[type="text"]:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-
-        input[type="range"] {
-            width: calc(100% - 80px);
-            margin-right: 10px;
-            height: 8px;
-            background: #e9ecef;
-            border-radius: 4px;
-            outline: none;
-            -webkit-appearance: none;
-            appearance: none;
-        }
-
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 20px;
-            height: 20px;
-            background: #667eea;
-            border-radius: 50%;
-            cursor: pointer;
-        }
-
-        input[type="range"]::-moz-range-thumb {
-            width: 20px;
-            height: 20px;
-            background: #667eea;
-            border-radius: 50%;
-            cursor: pointer;
-            border: none;
-        }
-
-        #downloadBtn {
-            background: linear-gradient(135deg, #28a745, #20c997);
-            color: white;
-            padding: 15px 30px;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            width: 100%;
-            margin-bottom: 10px;
-        }
-
-        #downloadBtn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
-        }
-
-        .reset-btn {
-            background: linear-gradient(135deg, #6c757d, #495057);
-            color: white;
-            padding: 12px 30px;
-            border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            width: 100%;
-        }
-
-        .reset-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(108, 117, 125, 0.3);
-        }
-
-        .stamp-container {
-            display: inline-block;
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-        }
-
-        #stampCanvas {
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
-            background: 
-                linear-gradient(45deg, #f0f0f0 25%, transparent 25%), 
-                linear-gradient(-45deg, #f0f0f0 25%, transparent 25%), 
-                linear-gradient(45deg, transparent 75%, #f0f0f0 75%), 
-                linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
-            background-size: 20px 20px;
-            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
-        }
-
-        span {
-            display: inline-block;
-            min-width: 60px;
-            font-weight: bold;
-            color: #667eea;
-        }
-
-        .info-panel {
-            background: #e3f2fd;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            border-left: 4px solid #2196f3;
-        }
-
-        .info-panel h3 {
-            color: #1565c0;
-            margin-bottom: 10px;
-        }
-
-        .info-panel p {
-            color: #0d47a1;
-            line-height: 1.6;
-        }
-
-        /* Мобильная версия */
-        @media (max-width: 768px) {
-            .container {
-                margin: 10px;
-                border-radius: 10px;
-            }
-            
-            .content {
-                flex-direction: column;
-            }
-            
-            .controls {
-                border-right: none;
-                border-bottom: 1px solid #e9ecef;
-                max-height: none;
-                overflow-y: visible;
-            }
-            
-            .preview {
-                padding: 20px;
-            }
-            
-            h1 {
-                font-size: 2em;
-                padding: 20px;
-            }
-        }
-    </style>
+        .preview { padding: 20px; }
+        h1 { font-size: 1.7em; padding: 18px; }
+        .stamp-container { width: 100%; }
+    }
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>Генератор печатей v1.0.0</h1>
-        
-        <div class="content">
-            <div class="controls">
-                <div class="info-panel">
-                    <h3>🎯 Как использовать</h3>
-                    <p>Введите текст для печати, настройте параметры с помощью ползунков и нажмите "Скачать печать". Все настройки автоматически сохраняются в браузере.</p>
-                    
-                    <!-- <div class="keyboard-shortcuts">
-                        <h4>⌨️ Горячие клавиши</h4>
-                        <div class="shortcut">
-                            <span>Скачать печать:</span>
-                            <span><span class="key">Ctrl+S</span> / <span class="key">Cmd+S</span></span>
-                        </div>
-                        <div class="shortcut">
-                            <span>Сбросить настройки:</span>
-                            <span><span class="key">Ctrl+R</span> / <span class="key">Cmd+R</span></span>
-                        </div>
-                    </div> -->
+<div class="container">
+    <h1>Генератор печатей — SVG</h1>
+
+    <div class="content">
+        <div class="controls">
+            <div class="info-panel">
+                <h3>🎯 Как использовать</h3>
+                <p>«Размер печати (px)» — реальный диаметр оттиска при экспорте 1×. Масштаб 2×–4× увеличивает разрешение масштабируя. Радиусы и толщина элементов задаются в пикселях.</p>
+                <p style="margin-top:8px;">В <b>Photoshop / Illustrator</b> "выдавленная маска" во внешней полосе пропадает. Для svg редпочтительнее CorelDraw или opensource VectorCraft.</p>
+                <p style="margin-top:8px;">При активации «Photoshop‑режим экспорта» полоса с выдавленным текстом экспортируется как PNG. Для удобства подгонки печати опционально добавить фон в соответствующем разрешении.</p>
+            </div>
+
+            <!-- ============ ОБЩИЕ ============ -->
+            <div class="section-title">⚙️ Общие настройки</div>
+
+            <div class="row-flex">
+                <div>
+                    <label for="color">Цвет печати</label>
+                    <input type="color" id="color" value="#1a3a8f">
                 </div>
-                
-                <div class="section-title">📝 Текст печати</div>
-                <div class="input-group" style="display: flex; gap: 20px; align-items: flex-end;">
-                    <div style="flex:2;">
-                        <label for="topText">Верхний текст:</label>
-                        <input type="text" id="topText" placeholder="Введите верхний текст" value="爱普生（中国）有限公司">
-                    </div>
-                    <div style="flex:1;">
-                        <label for="topFontFamily">Шрифт:</label>
-                        <select id="topFontFamily">
-                            <option value="Arial">Arial</option>
-                            <option value="Times New Roman">Times New Roman</option>
-                            <option value="Courier New">Courier New</option>
-                            <option value="Microsoft YaHei">Microsoft YaHei (китайский)</option>
-                            <option value="SimHei">SimHei (китайский)</option>
-                            <option value="SimSun" selected>SimSun (китайский)</option>
-                            <option value="FangSong">FangSong (китайский)</option>
-                            <option value="KaiTi">KaiTi (китайский)</option>
-                            <option value="Noto Sans SC">Noto Sans SC (китайский)</option>
-                            <option value="Noto Serif SC">Noto Serif SC (китайский)</option>
-                            <option value="PingFang SC">PingFang SC (китайский)</option>
-                            <option value="Source Han Sans SC">Source Han Sans SC (китайский)</option>
-                            <option value="Roboto">Roboto</option>
-                            <option value="Noto Sans">Noto Sans</option>
-                            <option value="Noto Serif">Noto Serif</option>
-                            <option value="Impact">Impact</option>
-                            <option value="Verdana">Verdana</option>
-                            <option value="Tahoma">Tahoma</option>
-                            <option value="Georgia">Georgia</option>
-                            <option value="Trebuchet MS">Trebuchet MS</option>
-                        </select>
-                    </div>
+                <div class="grow2">
+                    <label for="stampSize">Размер печати (px) — диаметр оттиска</label>
+                    <input type="range" id="stampSize" min="200" max="1000" step="10" value="500">
+                    <span class="value-badge" id="stampSizeValue">500px</span>
                 </div>
-                <div class="input-group" style="display: flex; gap: 20px; align-items: flex-end;">
-                    <div style="flex:2;">
-                        <label for="bottomText">Нижний текст:</label>
-                        <input type="text" id="bottomText" placeholder="Введите нижний текст" value="Epson (China) Co., Ltd.">
-                    </div>
-                    <div style="flex:1;">
-                        <label for="bottomFontFamily">Шрифт:</label>
-                        <select id="bottomFontFamily">
-                            <option value="Arial">Arial</option>
-                            <option value="Times New Roman">Times New Roman</option>
-                            <option value="Courier New">Courier New</option>
-                            <option value="Microsoft YaHei">Microsoft YaHei (китайский)</option>
-                            <option value="SimHei">SimHei (китайский)</option>
-                            <option value="SimSun">SimSun (китайский)</option>
-                            <option value="FangSong">FangSong (китайский)</option>
-                            <option value="KaiTi">KaiTi (китайский)</option>
-                            <option value="Noto Sans SC" selected>Noto Sans SC (китайский)</option>
-                            <option value="Noto Serif SC">Noto Serif SC (китайский)</option>
-                            <option value="PingFang SC">PingFang SC (китайский)</option>
-                            <option value="Source Han Sans SC">Source Han Sans SC (китайский)</option>
-                            <option value="Roboto">Roboto</option>
-                            <option value="Noto Sans">Noto Sans</option>
-                            <option value="Noto Serif">Noto Serif</option>
-                            <option value="Impact">Impact</option>
-                            <option value="Verdana">Verdana</option>
-                            <option value="Tahoma">Tahoma</option>
-                            <option value="Georgia">Georgia</option>
-                            <option value="Trebuchet MS">Trebuchet MS</option>
-                        </select>
-                    </div>
+            </div>
+
+            <div class="input-group">
+                <label for="innerRadius">Радиус внутреннего круга</label>
+                <input type="range" id="innerRadius" min="30" max="130" step="1" value="70">
+                <span class="value-badge" id="innerRadiusValue">70px</span>
+            </div>
+
+            <div class="input-group">
+                <label for="innerRingWidth">Толщина внутреннего круга</label>
+                <input type="range" id="innerRingWidth" min="1" max="20" step="0.5" value="4">
+                <span class="value-badge" id="innerRingWidthValue">4px</span>
+            </div>
+
+            <!-- ============ ПОЛОСА ОГРН/ИНН ============ -->
+            <div class="section-title">🔵 Полоса заливки (ОГРН / ИНН)</div>
+
+            <div class="row-flex">
+                <div class="grow2">
+                    <label for="bandText">Текст полосы (выдавливается)</label>
+                    <input type="text" id="bandText" value="ОГРН 1027700132195 • ИНН 7707083893">
                 </div>
-                
-                <div class="section-title">🎨 Настройки верхнего текста</div>
-                
-                <div class="input-group">
-                    <label for="topFontSize">Размер шрифта:</label>
-                    <input type="range" id="topFontSize" min="8" max="72" value="32">
-                    <span id="topFontSizeValue">32px</span>
-                </div>
-                
-                <div class="input-group">
-                    <label for="topLetterSpacing">Расстояние между символами:</label>
-                    <input type="range" id="topLetterSpacing" min="0.3" max="5" step="0.01" value="0.6">
-                    <span id="topLetterSpacingValue">0.7</span>
-                </div>
-                
-                <div class="input-group">
-                    <label for="topTextRadius">Диаметр окружности текста:</label>
-                    <input type="range" id="topTextRadius" min="50" max="95" value="82">
-                    <span id="topTextRadiusValue">82%</span>
-                </div>
-                
-                <div class="section-title">🎨 Настройки нижнего текста</div>
-                
-                <div class="input-group">
-                    <label for="bottomFontSize">Размер шрифта:</label>
-                    <input type="range" id="bottomFontSize" min="8" max="72" value="26">
-                    <span id="bottomFontSizeValue">26px</span>
-                </div>
-                
-                <div class="input-group">
-                    <label for="bottomLetterSpacing">Расстояние между символами:</label>
-                    <input type="range" id="bottomLetterSpacing" min="0.3" max="5" step="0.01" value="0.54">
-                    <span id="bottomLetterSpacingValue">0.54</span>
-                </div>
-                
-                <div class="input-group">
-                    <label for="bottomTextRadius">Диаметр окружности текста:</label>
-                    <input type="range" id="bottomTextRadius" min="50" max="95" value="82">
-                    <span id="bottomTextRadiusValue">82%</span>
-                </div>
-                
-                <div class="section-title">⭐ Общие настройки</div>
-                
-                <div class="input-group">
-                    <label for="starSize">Размер звезды:</label>
-                    <input type="range" id="starSize" min="10" max="100" value="80">
-                    <span id="starSizeValue">80px</span>
-                </div>
-                
-                <div class="input-group">
-                    <label for="circleWidth">Толщина окружности:</label>
-                    <input type="range" id="circleWidth" min="1" max="20" value="5">
-                    <span id="circleWidthValue">5px</span>
-                </div>
-                
-                <div class="input-group">
-                    <label for="stampSize">Размер печати:</label>
-                    <input type="range" id="stampSize" min="100" max="800" value="400">
-                    <span id="stampSizeValue">400px</span>
-                </div>
-                
-                <div class="input-group">
-                    <label for="exportResolution">Разрешение для экспорта:</label>
-                    <select id="exportResolution">
-                        <option value="1">Обычное (1x)</option>
-                        <option value="2" selected>Высокое (2x)</option>
-                        <option value="3">Очень высокое (3x)</option>
-                        <option value="4">Максимальное (4x)</option>
+                <div>
+                    <label for="bandFontFamily">Шрифт</label>
+                    <select id="bandFontFamily">
+                        <option value="Arial">Arial</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Tahoma">Tahoma</option>
+                        <option value="Trebuchet MS">Trebuchet MS</option>
+                        <option value="Roboto">Roboto</option>
+                        <option value="Noto Sans">Noto Sans</option>
+                        <option value="Noto Serif">Noto Serif</option>
                     </select>
                 </div>
-                
-                <button id="downloadBtn">Скачать печать</button>
-                <button id="resetBtn" class="reset-btn">Сбросить настройки</button>
             </div>
-            
-            <div class="preview">
-                <div class="stamp-container">
-                    <canvas id="stampCanvas" width="400" height="400"></canvas>
+
+            <div class="input-group">
+                <label for="fillWidth">Ширина заливки внутрь</label>
+                <input type="range" id="fillWidth" min="8" max="80" step="1" value="28">
+                <span class="value-badge" id="fillWidthValue">28px</span>
+            </div>
+
+            <div class="input-group">
+                <label for="bandFontSize">Размер шрифта полосы</label>
+                <input type="range" id="bandFontSize" min="4" max="30" step="1" value="12">
+                <span class="value-badge" id="bandFontSizeValue">12px</span>
+            </div>
+
+            <div class="input-group">
+                <label for="bandTextPosition">Позиция текста в полосе (0% — внутр. край, 100% — внешн. край)</label>
+                <input type="range" id="bandTextPosition" min="0" max="100" step="1" value="50">
+                <span class="value-badge" id="bandTextPositionValue">50%</span>
+            </div>
+
+            <div class="input-group">
+                <label for="bandLetterSpacing">Разрядка текста полосы (1 = полный круг)</label>
+                <input type="range" id="bandLetterSpacing" min="0.1" max="1.5" step="0.01" value="1">
+                <span class="value-badge" id="bandLetterSpacingValue">1.00</span>
+            </div>
+
+            <div class="input-group">
+                <label for="bandStartAngle">Смещение начала текста полосы (°)</label>
+                <input type="range" id="bandStartAngle" min="-180" max="180" step="1" value="0">
+                <span class="value-badge" id="bandStartAngleValue">0°</span>
+            </div>
+
+            <!-- ============ ДУГИ ============ -->
+            <div class="section-title">⌒ Дуги текста (полукруги)</div>
+
+            <label class="checkbox-row">
+                <input type="checkbox" id="arcTopVisible" checked> ⌒ Показывать верхнюю дугу
+            </label>
+
+            <div class="row-flex">
+                <div class="grow2">
+                    <label for="arcTopText">Текст верхней дуги (изогнута вверх)</label>
+                    <input type="text" id="arcTopText" value="ВЕРХНЯЯ ДУГА">
+                </div>
+                <div>
+                    <label for="arcTopFontFamily">Шрифт</label>
+                    <select id="arcTopFontFamily">
+                        <option value="Arial">Arial</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Tahoma">Tahoma</option>
+                        <option value="Trebuchet MS">Trebuchet MS</option>
+                        <option value="Roboto">Roboto</option>
+                        <option value="Noto Sans">Noto Sans</option>
+                        <option value="Noto Serif">Noto Serif</option>
+                    </select>
                 </div>
             </div>
+
+            <div class="input-group">
+                <label for="arcTopFontSize">Размер шрифта верхней дуги</label>
+                <input type="range" id="arcTopFontSize" min="4" max="30" step="1" value="11">
+                <span class="value-badge" id="arcTopFontSizeValue">11px</span>
+            </div>
+
+            <div class="input-group">
+                <label for="arcTopStartAngle">Смещение начала верхней дуги (°)</label>
+                <input type="range" id="arcTopStartAngle" min="-180" max="180" step="1" value="0">
+                <span class="value-badge" id="arcTopStartAngleValue">0°</span>
+            </div>
+
+            <label class="checkbox-row">
+                <input type="checkbox" id="arcBottomVisible" checked> ◡ Показывать нижнюю дугу
+            </label>
+
+            <div class="row-flex">
+                <div class="grow2">
+                    <label for="arcBottomText">Текст нижней дуги (изогнута вниз, читается слева направо)</label>
+                    <input type="text" id="arcBottomText" value="НИЖНЯЯ ДУГА">
+                </div>
+                <div>
+                    <label for="arcBottomFontFamily">Шрифт</label>
+                    <select id="arcBottomFontFamily">
+                        <option value="Arial">Arial</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Tahoma">Tahoma</option>
+                        <option value="Trebuchet MS">Trebuchet MS</option>
+                        <option value="Roboto">Roboto</option>
+                        <option value="Noto Sans">Noto Sans</option>
+                        <option value="Noto Serif">Noto Serif</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="arcBottomFontSize">Размер шрифта нижней дуги</label>
+                <input type="range" id="arcBottomFontSize" min="4" max="30" step="1" value="11">
+                <span class="value-badge" id="arcBottomFontSizeValue">11px</span>
+            </div>
+
+            <div class="input-group">
+                <label for="arcBottomStartAngle">Смещение начала нижней дуги (°)</label>
+                <input type="range" id="arcBottomStartAngle" min="-180" max="180" step="1" value="0">
+                <span class="value-badge" id="arcBottomStartAngleValue">0°</span>
+            </div>
+
+            <!-- ============ КОЛЬЦО 1 ============ -->
+            <div class="section-title">⭕ Кольцо текста 1 (внешнее)</div>
+
+            <label class="checkbox-row">
+                <input type="checkbox" id="ring1Visible" checked> Показывать кольцо 1
+            </label>
+
+            <div class="row-flex">
+                <div class="grow2">
+                    <label for="ring1Text">Текст</label>
+                    <input type="text" id="ring1Text" value="ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ">
+                </div>
+                <div>
+                    <label for="ring1FontFamily">Шрифт</label>
+                    <select id="ring1FontFamily">
+                        <option value="Arial">Arial</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Tahoma">Tahoma</option>
+                        <option value="Trebuchet MS">Trebuchet MS</option>
+                        <option value="Roboto">Roboto</option>
+                        <option value="Noto Sans">Noto Sans</option>
+                        <option value="Noto Serif">Noto Serif</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="ring1FontSize">Размер шрифта</label>
+                <input type="range" id="ring1FontSize" min="4" max="40" step="1" value="13">
+                <span class="value-badge" id="ring1FontSizeValue">13px</span>
+            </div>
+
+            <div class="input-group">
+                <label for="ring1LetterSpacing">Разрядка (1 = полный круг)</label>
+                <input type="range" id="ring1LetterSpacing" min="0.1" max="1.5" step="0.01" value="1">
+                <span class="value-badge" id="ring1LetterSpacingValue">1.00</span>
+            </div>
+
+            <div class="input-group">
+                <label for="ring1StartAngle">Смещение начала кольца 1 (°)</label>
+                <input type="range" id="ring1StartAngle" min="-180" max="180" step="1" value="0">
+                <span class="value-badge" id="ring1StartAngleValue">0°</span>
+            </div>
+
+            <!-- ============ КОЛЬЦО 2 ============ -->
+            <div class="section-title">⭕ Кольцо текста 2 (среднее)</div>
+
+            <label class="checkbox-row">
+                <input type="checkbox" id="ring2Visible" checked> Показывать кольцо 2
+            </label>
+
+            <div class="row-flex">
+                <div class="grow2">
+                    <label for="ring2Text">Текст</label>
+                    <input type="text" id="ring2Text" value="«РОМАШКА»">
+                </div>
+                <div>
+                    <label for="ring2FontFamily">Шрифт</label>
+                    <select id="ring2FontFamily">
+                        <option value="Arial">Arial</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Tahoma">Tahoma</option>
+                        <option value="Trebuchet MS">Trebuchet MS</option>
+                        <option value="Roboto">Roboto</option>
+                        <option value="Noto Sans">Noto Sans</option>
+                        <option value="Noto Serif">Noto Serif</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="ring2FontSize">Размер шрифта</label>
+                <input type="range" id="ring2FontSize" min="4" max="40" step="1" value="13">
+                <span class="value-badge" id="ring2FontSizeValue">13px</span>
+            </div>
+
+            <div class="input-group">
+                <label for="ring2LetterSpacing">Разрядка (1 = полный круг)</label>
+                <input type="range" id="ring2LetterSpacing" min="0.1" max="1.5" step="0.01" value="1">
+                <span class="value-badge" id="ring2LetterSpacingValue">1.00</span>
+            </div>
+
+            <div class="input-group">
+                <label for="ring2StartAngle">Смещение начала кольца 2 (°)</label>
+                <input type="range" id="ring2StartAngle" min="-180" max="180" step="1" value="0">
+                <span class="value-badge" id="ring2StartAngleValue">0°</span>
+            </div>
+
+            <!-- ============ КОЛЬЦО 3 ============ -->
+            <div class="section-title">⭕ Кольцо текста 3 (внутреннее)</div>
+
+            <label class="checkbox-row">
+                <input type="checkbox" id="ring3Visible" checked> Показывать кольцо 3
+            </label>
+
+            <div class="row-flex">
+                <div class="grow2">
+                    <label for="ring3Text">Текст</label>
+                    <input type="text" id="ring3Text" value="МОСКВА">
+                </div>
+                <div>
+                    <label for="ring3FontFamily">Шрифт</label>
+                    <select id="ring3FontFamily">
+                        <option value="Arial">Arial</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Tahoma">Tahoma</option>
+                        <option value="Trebuchet MS">Trebuchet MS</option>
+                        <option value="Roboto">Roboto</option>
+                        <option value="Noto Sans">Noto Sans</option>
+                        <option value="Noto Serif">Noto Serif</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="ring3FontSize">Размер шрифта</label>
+                <input type="range" id="ring3FontSize" min="4" max="40" step="1" value="12">
+                <span class="value-badge" id="ring3FontSizeValue">12px</span>
+            </div>
+
+            <div class="input-group">
+                <label for="ring3LetterSpacing">Разрядка (1 = полный круг)</label>
+                <input type="range" id="ring3LetterSpacing" min="0.1" max="1.5" step="0.01" value="1">
+                <span class="value-badge" id="ring3LetterSpacingValue">1.00</span>
+            </div>
+
+            <div class="input-group">
+                <label for="ring3StartAngle">Смещение начала кольца 3 (°)</label>
+                <input type="range" id="ring3StartAngle" min="-180" max="180" step="1" value="0">
+                <span class="value-badge" id="ring3StartAngleValue">0°</span>
+            </div>
+
+            <!-- ============ ЭКСПОРТ ============ -->
+            <div class="section-title">💾 Экспорт</div>
+
+            <div class="input-group">
+                <label for="exportResolution">Масштаб экспорта</label>
+                <select id="exportResolution">
+                    <option value="1">1x</option>
+                    <option value="2">2x</option>
+                    <option value="1" selected>1x</option>
+                    <option value="3">3x</option>
+                    <option value="4">4x</option>
+                </select>
+                <div class="hint">SVG векторный — фон прозрачный, масштабируется без потерь.</div>
+            </div>
+
+            <label class="checkbox-row">
+                <input type="checkbox" id="photoshopMode"> Photoshop‑режим экспорта (полоса как PNG)
+            </label>
+            <div class="hint" style="margin-top:-8px; margin-bottom:16px;">
+                Включает «запекание» синей полосы с выдавленным текстом в PNG с альфа‑каналом. Нужно для Photoshop / Illustrator, которые не понимают SVG‑маску. Остальные элементы остаются векторными. Превью всегда показывает векторный вариант.
+            </div>
+
+            <button id="downloadBtn" class="btn-green">⬇️ Скачать SVG</button>
+            <button id="resetBtn" class="btn-gray">🔄 Сбросить настройки</button>
+
+            <!-- ============ ПРЕСЕТЫ ============ -->
+            <div class="section-title">📦 Пресеты параметров</div>
+
+            <button id="savePresetBtn" class="btn-blue">💾 Сохранить пресет (JSON)</button>
+            <button id="loadPresetBtn" class="btn-blue">📂 Загрузить пресет (JSON)</button>
+            <input type="file" id="presetFileInput" accept=".json,application/json" style="display:none">
+            <div class="hint">Пресет — это JSON-файл со всеми параметрами печати. Сохраните его и загружайте для быстрого переключения между печатями.</div>
+        </div>
+
+        <div class="preview">
+            <div class="preview-tools">
+                <input type="file" id="referenceImageInput" accept="image/*" style="display:none">
+                <button type="button" id="chooseReferenceImageBtn" class="btn-blue">🖼️ Фоновое изображение</button>
+                <button type="button" id="clearReferenceImageBtn" class="btn-gray" disabled>Убрать фон</button>
+                <select id="referenceImageFit" aria-label="Способ отображения фонового изображения">
+                    <option value="contain">Вписать целиком</option>
+                    <option value="cover">Заполнить область</option>
+                </select>
+            </div>
+            <div class="stamp-container" id="stampCanvasArea">
+                <div id="stampPreview"></div>
+            </div>
+            <div class="hint">Фоновое изображение видно только в области редактирования и не попадает в SVG или пресет.</div>
         </div>
     </div>
-    
-    <script>
-        class StampGenerator {
-            constructor() {
-                this.canvas = document.getElementById('stampCanvas');
-                this.ctx = this.canvas.getContext('2d');
-                this.topTextInput = document.getElementById('topText');
-                this.bottomTextInput = document.getElementById('bottomText');
-                this.topFontFamilySelect = document.getElementById('topFontFamily');
-                this.bottomFontFamilySelect = document.getElementById('bottomFontFamily');
-                this.topFontSizeInput = document.getElementById('topFontSize');
-                this.bottomFontSizeInput = document.getElementById('bottomFontSize');
-                this.topLetterSpacingInput = document.getElementById('topLetterSpacing');
-                this.bottomLetterSpacingInput = document.getElementById('bottomLetterSpacing');
-                this.topTextRadiusInput = document.getElementById('topTextRadius');
-                this.bottomTextRadiusInput = document.getElementById('bottomTextRadius');
-                this.starSizeInput = document.getElementById('starSize');
-                this.circleWidthInput = document.getElementById('circleWidth');
-                this.stampSizeInput = document.getElementById('stampSize');
-                this.exportResolutionSelect = document.getElementById('exportResolution');
-                
-                this.topFontSizeValue = document.getElementById('topFontSizeValue');
-                this.bottomFontSizeValue = document.getElementById('bottomFontSizeValue');
-                this.topLetterSpacingValue = document.getElementById('topLetterSpacingValue');
-                this.bottomLetterSpacingValue = document.getElementById('bottomLetterSpacingValue');
-                this.topTextRadiusValue = document.getElementById('topTextRadiusValue');
-                this.bottomTextRadiusValue = document.getElementById('bottomTextRadiusValue');
-                this.starSizeValue = document.getElementById('starSizeValue');
-                this.circleWidthValue = document.getElementById('circleWidthValue');
-                this.stampSizeValue = document.getElementById('stampSizeValue');
-                
-                this.downloadBtn = document.getElementById('downloadBtn');
-                this.resetBtn = document.getElementById('resetBtn');
-                
-                this.loadSettings();
-                this.initEventListeners();
-                this.generateStamp();
+</div>
+
+<script>
+/* =====================================================================
+   Геометрия (viewBox 0 0 400 400)
+   Внешний радиус полосы заливки = 200 viewBox-единиц =>
+   диаметр оттиска = 400 viewBox-единиц = stampSize px при 1x.
+   ===================================================================== */
+const SVG_W = 400;
+const SVG_H = 400;
+const CX = 200;
+const CY = 200;
+const R_OUTER = 200;
+const MASK_ID = 'mask-band-text';
+
+/* =====================================================================
+   Утилиты
+   ===================================================================== */
+function escapeXml(s) {
+    return String(s).replace(/[<>&'"]/g, c => ({
+        '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;'
+    }[c]));
+}
+
+/* =====================================================================
+   Значения по умолчанию
+   ===================================================================== */
+const DEFAULTS = {
+    color: '#1a3a8f',
+    stampSize: '500',
+    innerRadius: '70',
+    innerRingWidth: '4',
+
+    bandText: 'ОГРН 1027700132195 • ИНН 7707083893',
+    bandFontFamily: 'Arial',
+    fillWidth: '28',
+    bandFontSize: '12',
+    bandTextPosition: '50',
+    bandLetterSpacing: '1',
+    bandStartAngle: '0',
+
+    arcTopVisible: true,
+    arcTopText: 'ВЕРХНЯЯ ДУГА',
+    arcTopFontFamily: 'Arial',
+    arcTopFontSize: '11',
+    arcTopStartAngle: '0',
+
+    arcBottomVisible: true,
+    arcBottomText: 'НИЖНЯЯ ДУГА',
+    arcBottomFontFamily: 'Arial',
+    arcBottomFontSize: '11',
+    arcBottomStartAngle: '0',
+
+    ring1Visible: true,
+    ring1Text: 'ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ',
+    ring1FontFamily: 'Arial',
+    ring1FontSize: '13',
+    ring1LetterSpacing: '1',
+    ring1StartAngle: '0',
+
+    ring2Visible: true,
+    ring2Text: '«РОМАШКА»',
+    ring2FontFamily: 'Arial',
+    ring2FontSize: '13',
+    ring2LetterSpacing: '1',
+    ring2StartAngle: '0',
+
+    ring3Visible: true,
+    ring3Text: 'МОСКВА',
+    ring3FontFamily: 'Arial',
+    ring3FontSize: '12',
+    ring3LetterSpacing: '1',
+    ring3StartAngle: '0',
+
+    exportResolution: '1',
+    photoshopMode: false
+};
+
+const ALL_IDS = Object.keys(DEFAULTS);
+
+const BADGE_SUFFIX = {
+    stampSize: 'px',
+    innerRadius: 'px',
+    innerRingWidth: 'px',
+    fillWidth: 'px',
+    bandFontSize: 'px',
+    bandTextPosition: '%',
+    arcTopFontSize: 'px',
+    arcBottomFontSize: 'px',
+    ring1FontSize: 'px',
+    ring2FontSize: 'px',
+    ring3FontSize: 'px',
+    bandStartAngle: '°', arcTopStartAngle: '°', arcBottomStartAngle: '°',
+    ring1StartAngle: '°', ring2StartAngle: '°', ring3StartAngle: '°'
+};
+
+const SPACING_IDS = [
+    'bandLetterSpacing',
+    'ring1LetterSpacing',
+    'ring2LetterSpacing',
+    'ring3LetterSpacing'
+];
+
+/* =====================================================================
+   Генератор
+   ===================================================================== */
+class StampGenerator {
+    constructor() {
+        this.preview = document.getElementById('stampPreview');
+        this.downloadBtn = document.getElementById('downloadBtn');
+        this.resetBtn = document.getElementById('resetBtn');
+        this.savePresetBtn = document.getElementById('savePresetBtn');
+        this.loadPresetBtn = document.getElementById('loadPresetBtn');
+        this.presetFileInput = document.getElementById('presetFileInput');
+        this.referenceImageInput = document.getElementById('referenceImageInput');
+        this.referenceImageUrl = null;
+        // Фоновое изображение ограничено внутренней зоной самого оттиска.
+        this.referenceImageArea = this.preview;
+        this.clearReferenceImageBtn = document.getElementById('clearReferenceImageBtn');
+
+        this.loadSettings();
+        this.bindEvents();
+        this.updateBadges();
+        this.render();
+    }
+
+    getVal(id) {
+        const el = document.getElementById(id);
+        if (!el) return undefined;
+        return el.type === 'checkbox' ? el.checked : el.value;
+    }
+
+    setVal(id, v) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.type === 'checkbox') el.checked = !!v;
+        else el.value = v;
+    }
+
+    num(id) {
+        const el = document.getElementById(id);
+        return el ? parseFloat(el.value) : 0;
+    }
+
+    bindEvents() {
+        ALL_IDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const isChange = el.type === 'checkbox' || el.tagName === 'SELECT' || el.type === 'color';
+            el.addEventListener(isChange ? 'change' : 'input', () => {
+                this.saveSettings();
+                this.updateBadges();
+                this.render();
+            });
+        });
+
+        this.downloadBtn.addEventListener('click', () => this.downloadSvg());
+        this.resetBtn.addEventListener('click', () => this.resetSettings());
+
+        this.savePresetBtn.addEventListener('click', () => this.savePreset());
+        this.loadPresetBtn.addEventListener('click', () => this.presetFileInput.click());
+        this.presetFileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                this.loadPresetFile(e.target.files[0]);
+                e.target.value = '';
             }
-            
-            initEventListeners() {
-                // Текстовые поля
-                this.topTextInput.addEventListener('input', () => {
-                    this.saveSettings();
-                    this.generateStamp();
-                });
-                
-                this.bottomTextInput.addEventListener('input', () => {
-                    this.saveSettings();
-                    this.generateStamp();
-                });
-                
-                this.topFontFamilySelect.addEventListener('change', () => {
-                    this.saveSettings();
-                    this.generateStamp();
-                });
-                
-                this.bottomFontFamilySelect.addEventListener('change', () => {
-                    this.saveSettings();
-                    this.generateStamp();
-                });
-                
-                // Верхний текст
-                this.topFontSizeInput.addEventListener('input', (e) => {
-                    this.topFontSizeValue.textContent = e.target.value + 'px';
-                    this.saveSettings();
-                    this.generateStamp();
-                });
-                
-                this.topLetterSpacingInput.addEventListener('input', (e) => {
-                    this.topLetterSpacingValue.textContent = e.target.value;
-                    this.saveSettings();
-                    this.generateStamp();
-                });
-                
-                this.topTextRadiusInput.addEventListener('input', (e) => {
-                    this.topTextRadiusValue.textContent = e.target.value + '%';
-                    this.saveSettings();
-                    this.generateStamp();
-                });
-                
-                // Нижний текст
-                this.bottomFontSizeInput.addEventListener('input', (e) => {
-                    this.bottomFontSizeValue.textContent = e.target.value + 'px';
-                    this.saveSettings();
-                    this.generateStamp();
-                });
-                
-                this.bottomLetterSpacingInput.addEventListener('input', (e) => {
-                    this.bottomLetterSpacingValue.textContent = e.target.value;
-                    this.saveSettings();
-                    this.generateStamp();
-                });
-                
-                this.bottomTextRadiusInput.addEventListener('input', (e) => {
-                    this.bottomTextRadiusValue.textContent = e.target.value + '%';
-                    this.saveSettings();
-                    this.generateStamp();
-                });
-                
-                // Общие настройки
-                this.starSizeInput.addEventListener('input', (e) => {
-                    this.starSizeValue.textContent = e.target.value + 'px';
-                    this.saveSettings();
-                    this.generateStamp();
-                });
-                
-                this.circleWidthInput.addEventListener('input', (e) => {
-                    this.circleWidthValue.textContent = e.target.value + 'px';
-                    this.saveSettings();
-                    this.generateStamp();
-                });
-                
-                this.stampSizeInput.addEventListener('input', (e) => {
-                    this.stampSizeValue.textContent = e.target.value + 'px';
-                    this.saveSettings();
-                    this.generateStamp();
-                });
-                
-                this.exportResolutionSelect.addEventListener('change', () => {
-                    this.saveSettings();
-                });
-                
-                this.downloadBtn.addEventListener('click', () => this.downloadStamp());
-                this.resetBtn.addEventListener('click', () => this.resetSettings());
-                
-                // Горячие клавиши
-                document.addEventListener('keydown', (e) => {
-                    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
-                        e.preventDefault();
-                        this.downloadStamp();
-                    }
-                    if ((e.ctrlKey || e.metaKey) && e.key === 'r') {
-                        e.preventDefault();
-                        this.resetSettings();
-                    }
-                });
+        });
+
+        document.getElementById('chooseReferenceImageBtn').addEventListener('click', () => {
+            this.referenceImageInput.click();
+        });
+        this.referenceImageInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                alert('Пожалуйста, выберите файл изображения.');
+                e.target.value = '';
+                return;
             }
-            
-            loadSettings() {
-                const savedSettings = localStorage.getItem('stampSettings');
-                if (savedSettings) {
-                    try {
-                        const settings = JSON.parse(savedSettings);
-                        
-                        if (settings.topText !== undefined) {
-                            this.topTextInput.value = settings.topText;
-                        }
-                        if (settings.bottomText !== undefined) {
-                            this.bottomTextInput.value = settings.bottomText;
-                        }
-                        if (settings.topFontSize !== undefined) {
-                            this.topFontSizeInput.value = settings.topFontSize;
-                            this.topFontSizeValue.textContent = settings.topFontSize + 'px';
-                        }
-                        if (settings.bottomFontSize !== undefined) {
-                            this.bottomFontSizeInput.value = settings.bottomFontSize;
-                            this.bottomFontSizeValue.textContent = settings.bottomFontSize + 'px';
-                        }
-                        if (settings.topLetterSpacing !== undefined) {
-                            this.topLetterSpacingInput.value = settings.topLetterSpacing;
-                            this.topLetterSpacingValue.textContent = settings.topLetterSpacing;
-                        }
-                        if (settings.bottomLetterSpacing !== undefined) {
-                            this.bottomLetterSpacingInput.value = settings.bottomLetterSpacing;
-                            this.bottomLetterSpacingValue.textContent = settings.bottomLetterSpacing;
-                        }
-                        if (settings.topTextRadius !== undefined) {
-                            this.topTextRadiusInput.value = settings.topTextRadius;
-                            this.topTextRadiusValue.textContent = settings.topTextRadius + '%';
-                        }
-                        if (settings.bottomTextRadius !== undefined) {
-                            this.bottomTextRadiusInput.value = settings.bottomTextRadius;
-                            this.bottomTextRadiusValue.textContent = settings.bottomTextRadius + '%';
-                        }
-                        if (settings.starSize !== undefined) {
-                            this.starSizeInput.value = settings.starSize;
-                            this.starSizeValue.textContent = settings.starSize + 'px';
-                        }
-                        if (settings.circleWidth !== undefined) {
-                            this.circleWidthInput.value = settings.circleWidth;
-                            this.circleWidthValue.textContent = settings.circleWidth + 'px';
-                        }
-                        if (settings.stampSize !== undefined) {
-                            this.stampSizeInput.value = settings.stampSize;
-                            this.stampSizeValue.textContent = settings.stampSize + 'px';
-                        }
-                        if (settings.exportResolution !== undefined) {
-                            this.exportResolutionSelect.value = settings.exportResolution;
-                        }
-                        if (settings.topFontFamily !== undefined) {
-                            this.topFontFamilySelect.value = settings.topFontFamily;
-                        }
-                        if (settings.bottomFontFamily !== undefined) {
-                            this.bottomFontFamilySelect.value = settings.bottomFontFamily;
-                        }
-                    } catch (e) {
-                        console.log('Ошибка при загрузке настроек:', e);
-                    }
-                }
+            if (this.referenceImageUrl) URL.revokeObjectURL(this.referenceImageUrl);
+            this.referenceImageUrl = URL.createObjectURL(file);
+            this.referenceImageArea.style.backgroundImage = `url("${this.referenceImageUrl}")`;
+            this.clearReferenceImageBtn.disabled = false;
+            e.target.value = '';
+        });
+        this.clearReferenceImageBtn.addEventListener('click', () => this.clearReferenceImage());
+        document.getElementById('referenceImageFit').addEventListener('change', (e) => {
+            this.referenceImageArea.style.backgroundSize = e.target.value;
+        });
+
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+                e.preventDefault();
+                this.downloadSvg();
             }
-            
-            saveSettings() {
-                const settings = {
-                    topText: this.topTextInput.value,
-                    bottomText: this.bottomTextInput.value,
-                    topFontSize: this.topFontSizeInput.value,
-                    bottomFontSize: this.bottomFontSizeInput.value,
-                    topLetterSpacing: this.topLetterSpacingInput.value,
-                    bottomLetterSpacing: this.bottomLetterSpacingInput.value,
-                    topTextRadius: this.topTextRadiusInput.value,
-                    bottomTextRadius: this.bottomTextRadiusInput.value,
-                    starSize: this.starSizeInput.value,
-                    circleWidth: this.circleWidthInput.value,
-                    stampSize: this.stampSizeInput.value,
-                    exportResolution: this.exportResolutionSelect.value,
-                    topFontFamily: this.topFontFamilySelect.value,
-                    bottomFontFamily: this.bottomFontFamilySelect.value
-                };
-                
-                localStorage.setItem('stampSettings', JSON.stringify(settings));
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'r') {
+                e.preventDefault();
+                this.resetSettings();
             }
-            
-            resetSettings() {
-                localStorage.removeItem('stampSettings');
-                
-                this.topTextInput.value = '爱普生（中国）有限公司';
-                this.bottomTextInput.value = 'Epson (China) Co., Ltd.';
-                this.topFontFamilySelect.value = 'SimSun';
-                this.bottomFontFamilySelect.value = 'Noto Sans SC';
-                this.topFontSizeInput.value = 32;
-                this.topFontSizeValue.textContent = '32px';
-                this.bottomFontSizeInput.value = 26;
-                this.bottomFontSizeValue.textContent = '26px';
-                this.topLetterSpacingInput.value = 0.7;
-                this.topLetterSpacingValue.textContent = '0.7';
-                this.bottomLetterSpacingInput.value = 0.5;
-                this.bottomLetterSpacingValue.textContent = '0.5';
-                this.topTextRadiusInput.value = 82;
-                this.topTextRadiusValue.textContent = '82%';
-                this.bottomTextRadiusInput.value = 82;
-                this.bottomTextRadiusValue.textContent = '82%';
-                this.starSizeInput.value = 80;
-                this.starSizeValue.textContent = '80px';
-                this.circleWidthInput.value = 5;
-                this.circleWidthValue.textContent = '5px';
-                this.stampSizeInput.value = 400;
-                this.stampSizeValue.textContent = '400px';
-                this.exportResolutionSelect.value = 2;
-                
-                this.generateStamp();
+        });
+    }
+
+    clearReferenceImage() {
+        this.referenceImageArea.style.backgroundImage = 'none';
+        if (this.referenceImageUrl) {
+            URL.revokeObjectURL(this.referenceImageUrl);
+            this.referenceImageUrl = null;
+        }
+        this.clearReferenceImageBtn.disabled = true;
+        this.referenceImageInput.value = '';
+    }
+
+    updateBadges() {
+        Object.keys(BADGE_SUFFIX).forEach(id => {
+            const el = document.getElementById(id);
+            const badge = document.getElementById(id + 'Value');
+            if (el && badge) badge.textContent = el.value + BADGE_SUFFIX[id];
+        });
+
+        SPACING_IDS.forEach(id => {
+            const el = document.getElementById(id);
+            const badge = document.getElementById(id + 'Value');
+            if (el && badge) badge.textContent = Number(el.value).toFixed(2);
+        });
+    }
+
+    saveSettings() {
+        const data = {};
+        ALL_IDS.forEach(id => data[id] = this.getVal(id));
+        try {
+            localStorage.setItem('stampSettingsRu', JSON.stringify(data));
+        } catch (e) { /* ignore */ }
+    }
+
+    loadSettings() {
+        let saved = null;
+        try {
+            saved = JSON.parse(localStorage.getItem('stampSettingsRu') || 'null');
+        } catch (e) { saved = null; }
+
+        ALL_IDS.forEach(id => {
+            if (saved && saved[id] !== undefined) this.setVal(id, saved[id]);
+            else this.setVal(id, DEFAULTS[id]);
+        });
+    }
+
+    resetSettings() {
+        try { localStorage.removeItem('stampSettingsRu'); } catch (e) {}
+        ALL_IDS.forEach(id => this.setVal(id, DEFAULTS[id]));
+        this.updateBadges();
+        this.render();
+    }
+
+    /* =================================================================
+       Расчёт геометрии: распределение радиусов слоёв по числу активных
+       =================================================================
+       Активные слои: arc (если видна хотя бы одна дуга), ring1, ring2, ring3.
+
+       Формула:
+           N     = число активных слоёв
+           step  = 0.96 / N
+           start = 0.5 - (N - 1) * step / 2
+           radius_i = bandInner - gap * (start + i * step)
+
+       Проверка:
+           N=4 -> step 0.24, start 0.14 -> 0.14, 0.38, 0.62, 0.86
+           N=3 -> step 0.32, start 0.18 -> 0.18, 0.50, 0.82
+           N=2 -> step 0.48, start 0.26 -> 0.26, 0.74
+           N=1 -> step 0.96, start 0.50 -> 0.50
+       ================================================================= */
+    computeGeometry() {
+        const size = this.num('stampSize');
+        // Геометрические параметры интерфейса заданы в реальных px и
+        // не должны зависеть от диаметра печати. Масштаб применяется
+        // только при экспорте через размер SVG/Canvas.
+        const cx = size / 2, cy = size / 2, outer = size / 2;
+        const fillW      = this.num('fillWidth');
+        const innerR     = this.num('innerRadius');
+        const innerRingW = this.num('innerRingWidth');
+
+        const bandInner = outer - fillW;
+        const innerTop  = innerR + innerRingW / 2;
+        const gap       = Math.max(24, bandInner - innerTop);
+
+        const activeLayers = [];
+        const arcActive = this.getVal('arcTopVisible') || this.getVal('arcBottomVisible');
+        if (arcActive) activeLayers.push('arc');
+        if (this.getVal('ring1Visible')) activeLayers.push('ring1');
+        if (this.getVal('ring2Visible')) activeLayers.push('ring2');
+        if (this.getVal('ring3Visible')) activeLayers.push('ring3');
+
+        const N = activeLayers.length;
+        const step  = N > 0 ? 0.96 / N : 0;
+        const start = N > 0 ? 0.5 - (N - 1) * step / 2 : 0;
+
+        const radii = {};
+        activeLayers.forEach((layer, i) => {
+            radii[layer] = bandInner - gap * (start + i * step);
+        });
+
+        const bandPos   = this.num('bandTextPosition');
+        const bandTextR = bandInner + fillW * (bandPos / 100);
+
+        return {
+            size, cx, cy, outer, fillW, innerR, innerRingW,
+            bandInner, innerTop, gap,
+            radii, bandTextR,
+            arcActive
+        };
+    }
+
+    /* =================================================================
+       Группа текста по окружности (полный круг)
+       ================================================================= */
+    ringTextGroup({ id, text, radius, fontSize, fontFamily, letterSpacing, startAngle = 0, cx, cy, fill, cutout }) {
+        const chars = Array.from(text || '');
+        const n = chars.length;
+        if (n === 0) return `<g id="${id}"></g>`;
+
+        const angleStep = (2 * Math.PI * letterSpacing) / n;
+        const totalAngle = angleStep * (n - 1);
+        const firstAngle = -Math.PI / 2 - totalAngle / 2 + startAngle * Math.PI / 180;
+        const fontAttr = escapeXml(fontFamily) + ', Arial, sans-serif';
+
+        const fillAttrs = cutout
+            ? 'fill="#000000"'
+            : `fill="${escapeXml(fill || '#000000')}"`;
+
+        let out = `<g id="${id}">`;
+        for (let i = 0; i < n; i++) {
+            const a = firstAngle + angleStep * i;
+            const x = cx + Math.cos(a) * radius;
+            const y = cy + Math.sin(a) * radius;
+            const deg = (a + Math.PI / 2) * 180 / Math.PI;
+
+            out += `<text`
+                + ` id="${id}-char-${i}"`
+                + ` x="${x.toFixed(3)}"`
+                + ` y="${y.toFixed(3)}"`
+                + ` dy="0.35em"`
+                + ` transform="rotate(${deg.toFixed(3)} ${x.toFixed(3)} ${y.toFixed(3)})"`
+                + ` font-family="${fontAttr}"`
+                + ` font-size="${fontSize}"`
+                + ` font-weight="bold"`
+                + ` text-anchor="middle"`
+                + ` ${fillAttrs}>${escapeXml(chars[i])}</text>`;
+        }
+        out += `</g>`;
+        return out;
+    }
+
+    /* =================================================================
+       Сборка SVG
+       opts.bandDataUrl — если задан, полоса рендерится как <image>
+                          (Photoshop-режим), без <mask>.
+       ================================================================= */
+    buildSvg(width, height, opts = {}) {
+        const color = this.getVal('color');
+        const geom  = this.computeGeometry();
+        const { size, cx, cy, outer, bandInner, innerR, innerRingW, radii, bandTextR } = geom;
+
+        const bandDataUrl = opts.bandDataUrl || null;
+
+        /* --- вырезаемый текст полосы (нужен только для mask-режима) --- */
+        let bandMaskText = '';
+        if (!bandDataUrl) {
+            bandMaskText = this.ringTextGroup({
+                id: 'band-text-cutout',
+                text: this.getVal('bandText'),
+                radius: bandTextR,
+                fontSize: this.num('bandFontSize'),
+                fontFamily: this.getVal('bandFontFamily'),
+                letterSpacing: this.num('bandLetterSpacing'),
+                startAngle: this.num('bandStartAngle'), cx, cy,
+                cutout: true
+            });
+        }
+
+        /* --- дуги --- */
+        let arcTopSvg = '';
+        let arcBottomSvg = '';
+        let arcPathsDefs = '';
+        if (geom.arcActive) {
+            const arcR = radii.arc;
+            const arcTopPathD    = `M ${cx - arcR} ${cy} A ${arcR} ${arcR} 0 0 1 ${cx + arcR} ${cy}`;
+            const arcBottomPathD = `M ${cx - arcR} ${cy} A ${arcR} ${arcR} 0 0 0 ${cx + arcR} ${cy}`;
+
+            arcPathsDefs =
+                `<path id="arc-top-path" d="${arcTopPathD}" fill="none"/>` +
+                `<path id="arc-bottom-path" d="${arcBottomPathD}" fill="none"/>`;
+
+            if (this.getVal('arcTopVisible')) {
+                arcTopSvg = `<text id="arc-top-text" font-family="${escapeXml(this.getVal('arcTopFontFamily'))}, Arial, sans-serif" font-size="${this.num('arcTopFontSize')}" font-weight="bold" fill="${color}" text-anchor="middle" dominant-baseline="central"><textPath xlink:href="#arc-top-path" startOffset="${50 + this.num('arcTopStartAngle') / 3.6}%">${escapeXml(this.getVal('arcTopText'))}</textPath></text>`;
             }
-            
-            generateStamp() {
-                const size = parseInt(this.stampSizeInput.value);
-                const topText = this.topTextInput.value;
-                const bottomText = this.bottomTextInput.value;
-                const topFontSize = parseInt(this.topFontSizeInput.value);
-                const bottomFontSize = parseInt(this.bottomFontSizeInput.value);
-                const topLetterSpacing = parseFloat(this.topLetterSpacingInput.value);
-                const bottomLetterSpacing = parseFloat(this.bottomLetterSpacingInput.value);
-                const topTextRadius = parseInt(this.topTextRadiusInput.value);
-                const bottomTextRadius = parseInt(this.bottomTextRadiusInput.value);
-                const starSize = parseInt(this.starSizeInput.value);
-                const circleWidth = parseInt(this.circleWidthInput.value);
-                
-                this.canvas.width = size;
-                this.canvas.height = size;
-                
-                const centerX = size / 2;
-                const centerY = size / 2;
-                const mainRadius = size / 2 - 20;
-                
-                this.ctx.clearRect(0, 0, size, size);
-                
-                // Рисуем основной круг
-                this.ctx.strokeStyle = '#d62c3e';
-                this.ctx.lineWidth = circleWidth;
-                this.ctx.beginPath();
-                this.ctx.arc(centerX, centerY, mainRadius, 0, 2 * Math.PI);
-                this.ctx.stroke();
-                
-                // Рисуем звезду в центре
-                this.drawStar(centerX, centerY, starSize, 5);
-                
-                // Рисуем верхний текст
-                const topRadius = (mainRadius * topTextRadius) / 100;
-                this.drawCircularText(topText, centerX, centerY, topRadius, topFontSize, topLetterSpacing, true);
-                
-                // Рисуем нижний текст
-                const bottomRadius = (mainRadius * bottomTextRadius) / 100;
-                this.drawCircularText(bottomText, centerX, centerY, bottomRadius, bottomFontSize, bottomLetterSpacing, false);
-            }
-            
-            drawStar(centerX, centerY, radius, points) {
-                const outerRadius = radius;
-                const innerRadius = radius * 0.4;
-                
-                this.ctx.fillStyle = '#d62c3e';
-                this.ctx.beginPath();
-                
-                for (let i = 0; i < points * 2; i++) {
-                    const angle = (i * Math.PI) / points - Math.PI / 2;
-                    const r = i % 2 === 0 ? outerRadius : innerRadius;
-                    const x = centerX + Math.cos(angle) * r;
-                    const y = centerY + Math.sin(angle) * r;
-                    
-                    if (i === 0) {
-                        this.ctx.moveTo(x, y);
-                    } else {
-                        this.ctx.lineTo(x, y);
-                    }
-                }
-                
-                this.ctx.closePath();
-                this.ctx.fill();
-            }
-            
-            drawCircularText(text, centerX, centerY, radius, fontSize, letterSpacing, isTop) {
-                if (!text) return;
-                const fontFamily = isTop ? this.topFontFamilySelect.value : this.bottomFontFamilySelect.value;
-                this.ctx.font = `bold ${fontSize}px ${fontFamily}, Arial, sans-serif`;
-                this.ctx.fillStyle = '#d62c3e';
-                this.ctx.textAlign = 'center';
-                this.ctx.textBaseline = 'middle';
-                const baseAnglePerChar = (Math.PI * 1.4) / text.length;
-                const anglePerChar = baseAnglePerChar * letterSpacing;
-                const totalAngle = anglePerChar * (text.length - 1);
-                let startAngle;
-                let chars = text.split('');
-                if (isTop) {
-                    startAngle = -Math.PI / 2 - totalAngle / 2;
-                } else {
-                    startAngle = Math.PI / 2 - totalAngle / 2;
-                    chars = chars.reverse();
-                }
-                for (let i = 0; i < chars.length; i++) {
-                    const angle = startAngle + anglePerChar * i;
-                    const x = centerX + Math.cos(angle) * radius;
-                    const y = centerY + Math.sin(angle) * radius;
-                    this.ctx.save();
-                    this.ctx.translate(x, y);
-                    if (isTop) {
-                        this.ctx.rotate(angle + Math.PI / 2);
-                    } else {
-                        this.ctx.rotate(angle - Math.PI / 2);
-                    }
-                    this.ctx.fillText(chars[i], 0, 0);
-                    this.ctx.restore();
-                }
-            }
-            
-            // Методы для высокого разрешения (аналогичные основным, но с масштабированием)
-            drawStarHighRes(ctx, centerX, centerY, radius, points) {
-                const outerRadius = radius;
-                const innerRadius = radius * 0.4;
-                
-                ctx.fillStyle = '#d62c3e';
-                ctx.beginPath();
-                
-                for (let i = 0; i < points * 2; i++) {
-                    const angle = (i * Math.PI) / points - Math.PI / 2;
-                    const r = i % 2 === 0 ? outerRadius : innerRadius;
-                    const x = centerX + Math.cos(angle) * r;
-                    const y = centerY + Math.sin(angle) * r;
-                    
-                    if (i === 0) {
-                        ctx.moveTo(x, y);
-                    } else {
-                        ctx.lineTo(x, y);
-                    }
-                }
-                
-                ctx.closePath();
-                ctx.fill();
-            }
-            
-            drawCircularTextHighRes(ctx, text, centerX, centerY, radius, fontSize, letterSpacing, isTop) {
-                if (!text) return;
-                const fontFamily = isTop ? this.topFontFamilySelect.value : this.bottomFontFamilySelect.value;
-                ctx.font = `bold ${fontSize}px ${fontFamily}, Arial, sans-serif`;
-                ctx.fillStyle = '#d62c3e';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                const baseAnglePerChar = (Math.PI * 1.4) / text.length;
-                const anglePerChar = baseAnglePerChar * letterSpacing;
-                const totalAngle = anglePerChar * (text.length - 1);
-                let startAngle;
-                let chars = text.split('');
-                if (isTop) {
-                    startAngle = -Math.PI / 2 - totalAngle / 2;
-                } else {
-                    startAngle = Math.PI / 2 - totalAngle / 2;
-                    chars = chars.reverse();
-                }
-                for (let i = 0; i < chars.length; i++) {
-                    const angle = startAngle + anglePerChar * i;
-                    const x = centerX + Math.cos(angle) * radius;
-                    const y = centerY + Math.sin(angle) * radius;
-                    ctx.save();
-                    ctx.translate(x, y);
-                    if (isTop) {
-                        ctx.rotate(angle + Math.PI / 2);
-                    } else {
-                        ctx.rotate(angle - Math.PI / 2);
-                    }
-                    ctx.fillText(chars[i], 0, 0);
-                    ctx.restore();
-                }
-            }
-            
-            downloadStamp() {
-                const resolution = parseInt(this.exportResolutionSelect.value);
-                const originalSize = parseInt(this.stampSizeInput.value);
-                const exportSize = originalSize * resolution;
-                
-                const exportCanvas = document.createElement('canvas');
-                const exportCtx = exportCanvas.getContext('2d');
-                exportCanvas.width = exportSize;
-                exportCanvas.height = exportSize;
-                
-                const topText = this.topTextInput.value;
-                const bottomText = this.bottomTextInput.value;
-                const topFontSize = parseInt(this.topFontSizeInput.value) * resolution;
-                const bottomFontSize = parseInt(this.bottomFontSizeInput.value) * resolution;
-                const topLetterSpacing = parseFloat(this.topLetterSpacingInput.value);
-                const bottomLetterSpacing = parseFloat(this.bottomLetterSpacingInput.value);
-                const topTextRadius = parseInt(this.topTextRadiusInput.value);
-                const bottomTextRadius = parseInt(this.bottomTextRadiusInput.value);
-                const starSize = parseInt(this.starSizeInput.value) * resolution;
-                const circleWidth = parseInt(this.circleWidthInput.value) * resolution;
-                
-                const centerX = exportSize / 2;
-                const centerY = exportSize / 2;
-                const mainRadius = exportSize / 2 - 20 * resolution;
-                
-                exportCtx.clearRect(0, 0, exportSize, exportSize);
-                
-                // Рисуем основной круг
-                exportCtx.strokeStyle = '#d62c3e';
-                exportCtx.lineWidth = circleWidth;
-                exportCtx.beginPath();
-                exportCtx.arc(centerX, centerY, mainRadius, 0, 2 * Math.PI);
-                exportCtx.stroke();
-                
-                // Рисуем звезду
-                this.drawStarHighRes(exportCtx, centerX, centerY, starSize, 5);
-                
-                // Рисуем тексты
-                const topRadius = (mainRadius * topTextRadius) / 100;
-                this.drawCircularTextHighRes(exportCtx, topText, centerX, centerY, topRadius, topFontSize, topLetterSpacing, true);
-                
-                const bottomRadius = (mainRadius * bottomTextRadius) / 100;
-                this.drawCircularTextHighRes(exportCtx, bottomText, centerX, centerY, bottomRadius, bottomFontSize, bottomLetterSpacing, false);
-                
-                const link = document.createElement('a');
-                const timestamp = new Date().toISOString().slice(0, 19).replace(/[:.]/g, '-');
-                link.download = `печать_${originalSize}px_${resolution}x_${timestamp}.png`;
-                link.href = exportCanvas.toDataURL('image/png');
-                link.click();
+            if (this.getVal('arcBottomVisible')) {
+                arcBottomSvg = `<text id="arc-bottom-text" font-family="${escapeXml(this.getVal('arcBottomFontFamily'))}, Arial, sans-serif" font-size="${this.num('arcBottomFontSize')}" font-weight="bold" fill="${color}" text-anchor="middle" dominant-baseline="central"><textPath xlink:href="#arc-bottom-path" startOffset="${50 + this.num('arcBottomStartAngle') / 3.6}%">${escapeXml(this.getVal('arcBottomText'))}</textPath></text>`;
             }
         }
 
-        // Инициализируем приложение когда страница загружена
-        document.addEventListener('DOMContentLoaded', () => {
-            window.stampGenerator = new StampGenerator();
-        });
-    </script>
+        /* --- три кольца --- */
+        let ringsSvg = '';
+        if (this.getVal('ring1Visible')) {
+            ringsSvg += this.ringTextGroup({
+                id: 'ring1-text',
+                text: this.getVal('ring1Text'),
+                radius: radii.ring1,
+                fontSize: this.num('ring1FontSize'),
+                fontFamily: this.getVal('ring1FontFamily'),
+                letterSpacing: this.num('ring1LetterSpacing'),
+                startAngle: this.num('ring1StartAngle'), cx, cy,
+                fill: color
+            });
+        }
+        if (this.getVal('ring2Visible')) {
+            ringsSvg += this.ringTextGroup({
+                id: 'ring2-text',
+                text: this.getVal('ring2Text'),
+                radius: radii.ring2,
+                fontSize: this.num('ring2FontSize'),
+                fontFamily: this.getVal('ring2FontFamily'),
+                letterSpacing: this.num('ring2LetterSpacing'),
+                startAngle: this.num('ring2StartAngle'), cx, cy,
+                fill: color
+            });
+        }
+        if (this.getVal('ring3Visible')) {
+            ringsSvg += this.ringTextGroup({
+                id: 'ring3-text',
+                text: this.getVal('ring3Text'),
+                radius: radii.ring3,
+                fontSize: this.num('ring3FontSize'),
+                fontFamily: this.getVal('ring3FontFamily'),
+                letterSpacing: this.num('ring3LetterSpacing'),
+                startAngle: this.num('ring3StartAngle'), cx, cy,
+                fill: color
+            });
+        }
+
+        /* --- аннулус --- */
+        const R = outer;
+        const r = bandInner;
+        const annulusPath =
+            `M ${cx} ${cy} m -${R} 0 a ${R} ${R} 0 1 0 ${R * 2} 0 a ${R} ${R} 0 1 0 -${R * 2} 0 Z ` +
+            `M ${cx} ${cy} m -${r} 0 a ${r} ${r} 0 1 0 ${r * 2} 0 a ${r} ${r} 0 1 0 -${r * 2} 0 Z`;
+
+        /* --- полоса: mask-режим или image-режим --- */
+        let defsMask = '';
+        let bandElement = '';
+        if (bandDataUrl) {
+            bandElement = `<image id="band-fill-image" x="0" y="0" width="${size}" height="${size}" preserveAspectRatio="xMidYMid meet" xlink:href="${bandDataUrl}"/>`;
+        } else {
+            defsMask = `<mask id="${MASK_ID}" maskUnits="userSpaceOnUse" x="0" y="0" width="${size}" height="${size}" style="mask-type:luminance">
+      <rect id="mask-bg" x="0" y="0" width="${size}" height="${size}" fill="#ffffff"/>
+      ${bandMaskText}
+    </mask>`;
+            bandElement = `<path id="band-fill"
+        d="${annulusPath}"
+        fill="${color}"
+        fill-rule="evenodd"
+        mask="url(#${MASK_ID})"/>`;
+        }
+
+        return (
+`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="stamp-svg" width="${width}" height="${height}" viewBox="0 0 ${size} ${size}" preserveAspectRatio="xMidYMid meet" shape-rendering="geometricPrecision">
+  <defs>
+    <style>
+      #${MASK_ID} { mask-type: luminance; }
+    </style>
+    ${defsMask}
+    ${arcPathsDefs}
+  </defs>
+
+  <!-- 1. Синяя полоса заливки с выдавленным текстом -->
+  ${bandElement}
+
+  <!-- 2. Две текстовые дуги (полукруги) -->
+  ${arcTopSvg}
+  ${arcBottomSvg}
+
+  <!-- 3. Кольца текста (полный круг), условно -->
+  ${ringsSvg}
+
+  <!-- 4. Внутренний контур -->
+  <circle id="inner-ring"
+          cx="${cx}" cy="${cy}" r="${innerR}"
+          fill="none" stroke="${color}" stroke-width="${innerRingW}"/>
+</svg>`
+        );
+    }
+
+    /* =================================================================
+       Рендер превью — всегда SVG с mask (быстро, векторно, чётко)
+       ================================================================= */
+    render() {
+        this.preview.innerHTML = this.buildSvg('100%', '100%');
+    }
+
+    /* =================================================================
+       Запекание полосы в PNG с альфа-каналом для Photoshop-режима
+       ================================================================= */
+    bakeBand(exportW, exportH) {
+        const canvas = document.createElement('canvas');
+        canvas.width  = exportW;
+        canvas.height = exportH;
+        const ctx = canvas.getContext('2d');
+        const geom = this.computeGeometry();
+        const scale = exportW / geom.size; // пикселей на 1 единицу оттиска;
+        const color = this.getVal('color');
+
+        /* --- аннулус --- */
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(geom.cx * scale, geom.cy * scale, geom.outer * scale, 0, Math.PI * 2);
+        ctx.arc(geom.cx * scale, geom.cy * scale, geom.bandInner * scale, 0, Math.PI * 2, true);
+        ctx.fill('evenodd');
+
+        /* --- вырезаем текст (destination-out) --- */
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = '#000';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const text = this.getVal('bandText') || '';
+        const chars = Array.from(text);
+        const n = chars.length;
+
+        if (n > 0) {
+            const fontSize = this.num('bandFontSize') * scale;
+            const letterSpacing = this.num('bandLetterSpacing');
+            const fontFamily = this.getVal('bandFontFamily');
+            ctx.font = `bold ${fontSize}px "${fontFamily}", Arial, sans-serif`;
+
+            const angleStep = (2 * Math.PI * letterSpacing) / n;
+            const totalAngle = angleStep * (n - 1);
+            const firstAngle = -Math.PI / 2 - totalAngle / 2 + this.num('bandStartAngle') * Math.PI / 180;
+
+            for (let i = 0; i < n; i++) {
+                const a = firstAngle + angleStep * i;
+                const x = geom.cx + Math.cos(a) * geom.bandTextR;
+                const y = geom.cy + Math.sin(a) * geom.bandTextR;
+
+                ctx.save();
+                ctx.translate(x * scale, y * scale);
+                ctx.rotate(a + Math.PI / 2);
+                ctx.fillText(chars[i], 0, 0);
+                ctx.restore();
+            }
+        }
+
+        return canvas.toDataURL('image/png');
+    }
+
+    /* =================================================================
+       Экспорт SVG
+       ================================================================= */
+    async downloadSvg() {
+        const baseSize = this.num('stampSize');
+        const mult = this.num('exportResolution');
+        const w = Math.round(baseSize * mult);
+        const h = Math.round(baseSize * mult);
+
+        let svgBody;
+        try {
+            if (this.getVal('photoshopMode')) {
+                // Дожидаемся загрузки шрифтов, чтобы канвас отрисовал их правильно
+                if (document.fonts && document.fonts.ready) {
+                    await document.fonts.ready;
+                }
+                const bandDataUrl = this.bakeBand(w, h);
+                svgBody = this.buildSvg(w, h, { bandDataUrl });
+            } else {
+                svgBody = this.buildSvg(w, h);
+            }
+        } catch (err) {
+            alert('Ошибка при подготовке SVG: ' + err.message);
+            return;
+        }
+
+        const svgString = '<?xml version="1.0" encoding="UTF-8"?>\n' + svgBody;
+
+        const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `печать_${w}x${h}${this.getVal('photoshopMode') ? '_ps' : ''}.svg`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /* =================================================================
+       Пресеты
+       ================================================================= */
+    savePreset() {
+        const settings = {};
+        ALL_IDS.forEach(id => settings[id] = this.getVal(id));
+
+        const data = {
+            type: 'stamp-preset-ru',
+            version: 4,
+            createdAt: new Date().toISOString(),
+            settings
+        };
+
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+
+        const ts = new Date().toISOString().slice(0, 19).replace(/[:.]/g, '-');
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `stamp-preset-${ts}.json`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    loadPresetFile(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            try {
+                const parsed = JSON.parse(e.target.result);
+                const settings = (parsed && parsed.settings) ? parsed.settings : parsed;
+
+                if (!settings || typeof settings !== 'object') {
+                    throw new Error('Некорректный формат пресета');
+                }
+
+                ALL_IDS.forEach(id => {
+                    if (settings[id] !== undefined) this.setVal(id, settings[id]);
+                });
+
+                this.saveSettings();
+                this.updateBadges();
+                this.render();
+            } catch (err) {
+                alert('Ошибка загрузки пресета: ' + err.message);
+            }
+        };
+        reader.readAsText(file);
+    }
+}
+
+/* =====================================================================
+   Запуск
+   ===================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+    window.stampGenerator = new StampGenerator();
+});
+</script>
 </body>
 </html>
